@@ -1,6 +1,6 @@
 # Sistema Financiamento
 
-Sistema de simulacao de financiamento desenvolvido em Java seguindo as melhores praticas de Programacao Orientada a Objetos.
+Sistema de simulacao de financiamento desenvolvido em Java seguindo praticas de Programacao Orientada a Objetos.
 
 ## Estrutura do Projeto
 
