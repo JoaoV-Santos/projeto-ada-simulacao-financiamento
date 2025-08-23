@@ -59,6 +59,7 @@ build/
 *.iml
 *.ipr
 out/
+*.iml
 
 # VS Code
 .vscode/
