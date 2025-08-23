@@ -35,10 +35,10 @@ java -cp target sistema.financiamento.SistemaFinanciamento
 
 ## Funcionalidades
 
-- **Financiamento de Imoveis**: Entrada 20%, juros 8% ao ano, ate 360 parcelas
-- **Financiamento de Veiculos**: Entrada 10%, juros 1.5% ao mes, ate 60 parcelas
+- **Financiamento de Imoveis**: Entrada 20%, juros 8% ao ano, ate 360 parcelas (escolha do usuario)
+- **Financiamento de Veiculos**: Entrada 10%, juros 1.5% ao mes, ate 60 parcelas (escolha do usuario)
 - **Listagem de financiamentos**: Visualiza todos os financiamentos cadastrados
-- **Validacao de regras**: Idade minima e compatibilidade de renda
+- **Validacao de regras**: Idade minima, compatibilidade de renda e numero de parcelas
 
 ## Regras de Negocio
 
