@@ -1,9 +1,9 @@
 package sistema.financiamento;
 
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
-import java.io.IOException;
 
 public class SistemaFinanciamento {
     private static List<FinanciamentoImovel> imoveis = new ArrayList<>();
@@ -59,15 +59,7 @@ public class SistemaFinanciamento {
     
     private static void limparConsole() {
         try {
-            String os = System.getProperty("os.name").toLowerCase();
-            
-            if (os.contains("win")) {
-                // Windows
-                new ProcessBuilder("cmd", "/c", "cls").inheritIO().start().waitFor();
-            } else {
-                // Linux/Mac
-                new ProcessBuilder("clear").inheritIO().start().waitFor();
-            }
+            new ProcessBuilder("cmd", "/c", "cls").inheritIO().start().waitFor();
         } catch (IOException | InterruptedException e) {
             // Se falhar, usa uma alternativa simples
             for (int i = 0; i < 50; i++) {
@@ -234,28 +226,15 @@ public class SistemaFinanciamento {
             System.out.printf("    Valor: R$ %.2f\n", fi.getValorBem());
             System.out.printf("    Entrada: R$ %.2f\n", fi.calcularEntrada());
             
-            if (fi.getParcelasEscolhidas() > 0) {
-                // Financiamento com parcelas definidas
-                if (fi.verificarAprovacaoComParcelas(fi.getParcelasEscolhidas())) {
-                    System.out.println("    Status: OK APROVADO");
-                    System.out.printf("    Parcelas: %d\n", fi.getParcelasEscolhidas());
-                    System.out.printf("    Valor da parcela: R$ %.2f\n", fi.calcularParcela(fi.getParcelasEscolhidas()));
-                    aprovados++;
-                } else {
-                    System.out.println("    Status: X REPROVADO");
-                    System.out.printf("    Motivo: %s\n", fi.getMotivoReprovacaoComParcelas(fi.getParcelasEscolhidas()));
-                    reprovados++;
-                }
+            if (fi.verificarAprovacaoComParcelas(fi.getParcelasEscolhidas())) {
+                System.out.println("    Status: OK APROVADO");
+                System.out.printf("    Parcelas: %d\n", fi.getParcelasEscolhidas());
+                System.out.printf("    Valor da parcela: R$ %.2f\n", fi.calcularParcela(fi.getParcelasEscolhidas()));
+                aprovados++;
             } else {
-                // Financiamento sem parcelas definidas (caso antigo)
-                if (fi.verificarAprovacao()) {
-                    System.out.println("    Status: OK APROVADO");
-                    aprovados++;
-                } else {
-                    System.out.println("    Status: X REPROVADO");
-                    System.out.printf("    Motivo: %s\n", fi.getMotivoReprovacao());
-                    reprovados++;
-                }
+                System.out.println("    Status: X REPROVADO");
+                System.out.printf("    Motivo: %s\n", fi.getMotivoReprovacaoComParcelas(fi.getParcelasEscolhidas()));
+                reprovados++;
             }
             System.out.println("------------------------------------------");
         }
@@ -290,28 +269,15 @@ public class SistemaFinanciamento {
             System.out.printf("    Valor: R$ %.2f\n", fv.getValorBem());
             System.out.printf("    Entrada: R$ %.2f\n", fv.calcularEntrada());
             
-            if (fv.getParcelasEscolhidas() > 0) {
-                // Financiamento com parcelas definidas
-                if (fv.verificarAprovacaoComParcelas(fv.getParcelasEscolhidas())) {
-                    System.out.println("    Status: OK APROVADO");
-                    System.out.printf("    Parcelas: %d\n", fv.getParcelasEscolhidas());
-                    System.out.printf("    Valor da parcela: R$ %.2f\n", fv.calcularParcela(fv.getParcelasEscolhidas()));
-                    aprovados++;
-                } else {
-                    System.out.println("    Status: X REPROVADO");
-                    System.out.printf("    Motivo: %s\n", fv.getMotivoReprovacaoComParcelas(fv.getParcelasEscolhidas()));
-                    reprovados++;
-                }
+            if (fv.verificarAprovacaoComParcelas(fv.getParcelasEscolhidas())) {
+                System.out.println("    Status: OK APROVADO");
+                System.out.printf("    Parcelas: %d\n", fv.getParcelasEscolhidas());
+                System.out.printf("    Valor da parcela: R$ %.2f\n", fv.calcularParcela(fv.getParcelasEscolhidas()));
+                aprovados++;
             } else {
-                // Financiamento sem parcelas definidas (caso antigo)
-                if (fv.verificarAprovacao()) {
-                    System.out.println("    Status: OK APROVADO");
-                    aprovados++;
-                } else {
-                    System.out.println("    Status: X REPROVADO");
-                    System.out.printf("    Motivo: %s\n", fv.getMotivoReprovacao());
-                    reprovados++;
-                }
+                System.out.println("    Status: X REPROVADO");
+                System.out.printf("    Motivo: %s\n", fv.getMotivoReprovacaoComParcelas(fv.getParcelasEscolhidas()));
+                reprovados++;
             }
             System.out.println("------------------------------------------");
         }
