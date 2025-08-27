@@ -7,6 +7,7 @@ import java.util.Scanner;
 
 public class SistemaFinanciamento {
     private static List<FinanciamentoImovel> imoveis = new ArrayList<>();
+    private static List<FinanciamentoImovel> imoveisReprovados = new ArrayList<>();
     private static List<FinanciamentoVeiculo> veiculos = new ArrayList<>();
     private static Scanner scanner = new Scanner(System.in);
     
@@ -112,6 +113,8 @@ public class SistemaFinanciamento {
         if (!((FinanciamentoImovel) financiamento).verificarAprovacaoComParcelas(parcelas)) {
             System.out.println("\nX FINANCIAMENTO REPROVADO!");
             System.out.println("Motivo: " + ((FinanciamentoImovel) financiamento).getMotivoReprovacaoComParcelas(parcelas));
+            financiamento.setMotivoReprovacao(financiamento.getMotivoReprovacaoComParcelas(parcelas));
+            imoveisReprovados.add(financiamento);
             System.out.println("\nPressione Enter para continuar...");
             scanner.nextLine();
             scanner.nextLine();
@@ -209,7 +212,7 @@ public class SistemaFinanciamento {
         System.out.println("    FINANCIAMENTOS DE IMOVEIS");
         System.out.println("==========================================");
         
-        if (imoveis.isEmpty()) {
+        if (imoveis.isEmpty() && imoveisReprovados.isEmpty()) {
             System.out.println("\nNenhum financiamento de imovel cadastrado.");
             return;
         }
@@ -238,11 +241,32 @@ public class SistemaFinanciamento {
             }
             System.out.println("------------------------------------------");
         }
+
+        for (int i = 0; i < imoveisReprovados.size(); i++) {
+            FinanciamentoImovel fi = imoveisReprovados.get(i);
+            System.out.println("\n------------------------------------------");
+            System.out.printf(" %d. Cliente: %s\n", i + 1, fi.getCliente().getNome());
+            System.out.printf("    Idade: %d anos\n", fi.getCliente().getIdade());
+            System.out.printf("    Renda: R$ %.2f\n", fi.getCliente().getRendaMensal());
+            System.out.printf("    Valor: R$ %.2f\n", fi.getValorBem());
+
+            if (fi.verificarAprovacaoComParcelas(fi.getParcelasEscolhidas())) {
+                System.out.println("    Status: OK APROVADO");
+                System.out.printf("    Parcelas: %d\n", fi.getParcelasEscolhidas());
+                System.out.printf("    Valor da parcela: R$ %.2f\n", fi.calcularParcela(fi.getParcelasEscolhidas()));
+                aprovados++;
+            } else {
+                System.out.println("    Status: X REPROVADO");
+                System.out.printf("    Motivo: %s\n", fi.motivoReprovacao);
+                reprovados++;
+            }
+            System.out.println("------------------------------------------");
+        }
         
         System.out.println("\n==========================================");
-        System.out.printf("Total de financiamentos: %d\n", imoveis.size());
-        System.out.printf("Total aprovados: %d\n", aprovados);
-        System.out.printf("Total reprovados: %d\n", reprovados);
+        System.out.printf("Total de financiamentos: %d\n", imoveis.size() + imoveisReprovados.size());
+        System.out.printf("Total aprovados: %d\n", imoveis.size());
+        System.out.printf("Total reprovados: %d\n", imoveisReprovados.size());
         System.out.println("==========================================");
     }
     

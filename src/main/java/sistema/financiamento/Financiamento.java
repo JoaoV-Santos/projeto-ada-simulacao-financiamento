@@ -4,6 +4,7 @@ public abstract class Financiamento {
     protected Cliente cliente;
     protected double valorBem;
     protected int parcelasEscolhidas;
+    protected String motivoReprovacao;
     
     public Financiamento(Cliente cliente, double valorBem) {
         this.cliente = cliente;
@@ -15,7 +16,7 @@ public abstract class Financiamento {
     public abstract double calcularEntrada();
     public abstract double calcularParcela(int parcelas);
     public abstract int getParcelasMaximas();
-    public abstract String getMotivoReprovacao();
+    public abstract void setMotivoReprovacao(String motivo);
     
     public void setParcelasEscolhidas(int parcelas) {
         this.parcelasEscolhidas = parcelas;

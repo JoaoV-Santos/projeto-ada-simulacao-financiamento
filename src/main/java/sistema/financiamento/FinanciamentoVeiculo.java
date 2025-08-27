@@ -47,13 +47,9 @@ public class FinanciamentoVeiculo extends Financiamento {
         return 60;
     }
     
-    @Override
-    public String getMotivoReprovacao() {
-        if (cliente.getIdade() < 18) {
-            return "Idade minima para financiamento de veiculo eh 18 anos.";
-        }
-        
-        return "";
+
+    public void setMotivoReprovacao(String motivo) {
+        this.motivoReprovacao = motivo;
     }
     
     public String getMotivoReprovacaoComParcelas(int parcelas) {

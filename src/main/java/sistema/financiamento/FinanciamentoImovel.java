@@ -48,12 +48,8 @@ public class FinanciamentoImovel extends Financiamento {
     }
     
     @Override
-    public String getMotivoReprovacao() {
-        if (cliente.getIdade() < 21) {
-            return "Idade minima para financiamento de imovel eh 21 anos.";
-        }
-        
-        return "";
+    public void setMotivoReprovacao(String motivo) {
+        this.motivoReprovacao = motivo;
     }
     
     public String getMotivoReprovacaoComParcelas(int parcelas) {
@@ -68,4 +64,5 @@ public class FinanciamentoImovel extends Financiamento {
         
         return "";
     }
+
 }
